@@ -19,7 +19,7 @@ class CTLog
     private static string $httpLogName = "Log";
 
     // Log-Level: https://github.com/Seldaek/monolog/blob/main/doc/01-usage.md#log-levels
-    private static Level $consoleLogLevel = Level::Error;
+    private static $consoleLogLevel = null;
 
     public static function getLog(): Logger
     {
@@ -34,15 +34,15 @@ class CTLog
 
     private static function createLog(): void
     {
-        self::$logger = new Logger('CTApi');
-
-        if (self::$fileLogEnabled) {
-            self::$logger->pushHandler(new StreamHandler(self::LOG_FILE, Level::Info));
-            self::$logger->pushHandler(new StreamHandler(self::LOG_FILE_WARNING, Level::Warning));
-        }
-        if (self::$consoleLogEnabled) {
-            self::$logger->pushHandler(new StreamHandler('php://stdout', self::$consoleLogLevel));
-        }
+//        self::$logger = new Logger('CTApi');
+//
+//        if (self::$fileLogEnabled) {
+//            self::$logger->pushHandler(new StreamHandler(self::LOG_FILE, Level::Info));
+//            self::$logger->pushHandler(new StreamHandler(self::LOG_FILE_WARNING, Level::Warning));
+//        }
+//        if (self::$consoleLogEnabled) {
+//            self::$logger->pushHandler(new StreamHandler('php://stdout', self::$consoleLogLevel));
+//        }
     }
 
     public static function enableFileLog($enabled = true): void
